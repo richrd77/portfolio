@@ -1,10 +1,8 @@
 :root {
   color-scheme: light;
-  --paper: #f9f8f5;
-  --ink: #24231f;
-  --muted: #53534c;
-  --line: #d4d2c9;
-  --accent: #a44020;
+  --paper: #fff;
+  --ink: #000;
+  --line: rgb(0 0 0 / 22%);
   --mono: "IBM Plex Mono", Consolas, "Liberation Mono", monospace;
   --serif: Baskervville, Georgia, "Times New Roman", serif;
   --sans: Inter, "Segoe UI", Arial, sans-serif;
@@ -21,14 +19,15 @@ body {
 h1, h2, h3, p, dl, dd { margin: 0; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 a { color: inherit; text-underline-offset: .23em; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+::selection { color: var(--paper); background: var(--ink); }
 .wrap { width: min(75rem, calc(100% - clamp(2.5rem, 9vw, 8rem))); margin-inline: auto; }
 .skip {
   position: absolute;
   z-index: 1;
   inset: .75rem auto auto .75rem;
   padding: .65rem 1rem;
-  color: #fff;
+  color: var(--paper);
   background: var(--ink);
   transform: translateY(-200%);
 }
@@ -57,7 +56,8 @@ a { color: inherit; text-underline-offset: .23em; }
   height: 2.05rem;
   padding-inline-end: .08em;
   border-radius: .42rem;
-  background: #eb6839;
+  color: var(--paper);
+  background: var(--ink);
   font: bold italic 1.7rem/.9 var(--serif);
   letter-spacing: -.11em;
 }
@@ -71,6 +71,60 @@ nav a, .site-footer a {
   text-decoration-color: transparent;
 }
 nav a:hover, .site-footer a:hover { text-decoration-color: currentColor; }
+.theme-toggle {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 2rem;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.theme-track {
+  --icon-size: 1.5rem;
+  --gap: .125rem;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  padding: .125rem;
+  border: 1px solid;
+  border-radius: 2rem;
+  background: var(--paper);
+}
+.theme-track svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  padding: .25rem;
+  border-radius: 50%;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+/* Invert just the part of each icon covered by the sliding circle. */
+.theme-track::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  border-radius: 50%;
+  background: #fff;
+  mix-blend-mode: difference;
+}
+.theme-toggle[aria-checked="true"] .theme-track::after {
+  transform: translateX(calc(100% + var(--gap)));
+}
+@media (forced-colors: active) {
+  .theme-track::after {
+    background: transparent;
+    mix-blend-mode: normal;
+    border: 2px solid ButtonText;
+  }
+}
 
 .hero {
   display: grid;
@@ -87,29 +141,28 @@ nav a:hover, .site-footer a:hover { text-decoration-color: currentColor; }
   letter-spacing: .07em;
   text-transform: uppercase;
 }
-.eyebrow::before { content: ""; flex: 0 0 1.8rem; height: 2px; background: var(--accent); }
+.eyebrow::before { content: ""; flex: 0 0 1.8rem; height: 2px; background: var(--ink); }
 .hero h1 {
   margin: .95rem 0 1.2rem;
   font-size: clamp(3.7rem, 7.6vw, 7.2rem);
   line-height: .98;
   letter-spacing: -.065em;
 }
-.period { color: var(--accent); }
-.intro-copy { max-width: 31rem; color: var(--muted); font-size: clamp(1.1rem, 1.35vw, 1.25rem); }
+.intro-copy { max-width: 31rem; font-size: clamp(1.1rem, 1.35vw, 1.25rem); }
 .button {
   width: fit-content;
   max-width: 100%;
   gap: .7rem;
   margin-top: 1.55rem;
   padding: .8rem 1.15rem;
-  border: 1px solid currentColor;
+  border: 1px solid var(--ink);
   border-radius: .35rem;
   background: var(--ink);
-  color: #fff;
+  color: var(--paper);
   font-weight: 600;
   text-decoration: none;
 }
-.button:hover { background: #46453e; }
+.button:hover { color: var(--ink); background: var(--paper); }
 .grid-icon {
   flex: none;
   width: .85rem;
@@ -118,8 +171,70 @@ nav a:hover, .site-footer a:hover { text-decoration-color: currentColor; }
   background: linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat,
               linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
 }
-.workstation-art { position: relative; mix-blend-mode: multiply; }
-.workstation { display: block; width: 100%; height: auto; }
+.workstation-art { position: relative; }
+.workstation { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.12) invert(var(--invert, 0)); }
+
+.christmas, .christmas::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.christmas::before {
+  content: "";
+  background: url("assets/christmas.svg") center / contain no-repeat;
+}
+/* The star sits above the tree on the monitor. */
+.christmas::after {
+  content: "";
+  position: absolute;
+  left: 45.55%;
+  top: 29.5%;
+  width: 2.4%;
+  aspect-ratio: 1;
+  background: var(--paper);
+  clip-path: polygon(50% 0, 64% 34%, 100% 39%, 72% 62%, 81% 100%, 50% 79%, 19% 100%, 28% 62%, 0 39%, 36% 34%);
+}
+.snowfall {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  filter: invert(var(--invert, 0));
+}
+/* Keep the original still snow when motion is reduced. */
+.snowfall:empty::before, .snowfall:empty::after {
+  content: "";
+  position: absolute;
+  inset: -400px -20px 0;
+  background: url("assets/snow.svg") repeat 0 0 / auto 400px;
+  opacity: .27;
+}
+.snowfall:empty::after {
+  top: -260px;
+  background-size: auto 260px;
+  background-position: 35% 40%;
+  opacity: .15;
+}
+.snowfall span {
+  position: absolute;
+  top: -32px;
+  width: 5px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #000;
+}
+.snowfall .crystal {
+  width: 24px;
+  background: url("assets/snow.svg#crystal") center / contain no-repeat;
+}
+.snowfall .sparkle {
+  width: 18px;
+  background: url("assets/snow.svg#sparkle") center / contain no-repeat;
+}
+.snow-control { display: none; }
+@media print {
+  .christmas { display: none; }
+}
 
 .skills, .approach {
   padding-block: clamp(2.25rem, 4.5vw, 4.25rem);
@@ -136,7 +251,7 @@ h2 { font-size: clamp(2.5rem, 4.2vw, 4rem); line-height: 1.05; letter-spacing: -
 }
 .skill-list > div:first-child { padding-top: .25rem; }
 .skill-list > div + div { border-top: 1px solid var(--line); }
-.skill-list dt { color: var(--accent); font: 500 .95rem/1.5 var(--mono); }
+.skill-list dt { font: 500 .95rem/1.5 var(--mono); }
 .skill-list dd, .practice-grid p { text-wrap: pretty; }
 .practice-grid {
   display: grid;
@@ -150,26 +265,28 @@ h2 { font-size: clamp(2.5rem, 4.2vw, 4rem); line-height: 1.05; letter-spacing: -
   letter-spacing: -.035em;
   line-height: 1.14;
 }
-.practice-grid p { max-width: 58ch; color: var(--muted); }
-.site-footer { min-height: 5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9375rem; }
-.divider { margin-inline: .35rem; color: var(--accent); }
+.practice-grid p { max-width: 58ch; }
+.site-footer { min-height: 5rem; border-top: 1px solid var(--line); font-size: .9375rem; }
+.divider { margin-inline: .35rem; }
 
-@media screen and (prefers-color-scheme: dark) {
-  :root {
+@media screen {
+  :root[data-theme="dark"] {
     color-scheme: dark;
-    --paper: #1c1b19;
-    --ink: #f1ece3;
-    --muted: #c4bfb6;
-    --line: #504c45;
-    --accent: #ff986c;
+    --paper: #000;
+    --ink: #fff;
+    --line: rgb(255 255 255 / 30%);
+    --invert: 1;
   }
-  .mark { color: #24231f; }
-  .button, .skip { color: var(--paper); }
-  .button:hover { background: #d8d1c5; }
-
-  /* Render the illustration as light ink on the dark page. */
-  .workstation-art { mix-blend-mode: screen; }
-  .workstation { filter: invert(1) hue-rotate(180deg) contrast(1.12); }
+}
+/* Follow the device even when scripting is disabled. */
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --paper: #000;
+    --ink: #fff;
+    --line: rgb(255 255 255 / 30%);
+    --invert: 1;
+  }
 }
 
 @media (max-width: 58rem) {
@@ -186,9 +303,107 @@ h2 { font-size: clamp(2.5rem, 4.2vw, 4rem); line-height: 1.05; letter-spacing: -
   .skill-list > div { grid-template-columns: 1fr; }
   .practice-grid { margin-top: 1.5rem; }
 }
+@media (max-width: 22rem) {
+  .site-header { column-gap: .5rem; }
+  nav { column-gap: .5rem; font-size: .875rem; }
+}
 
 @media screen and (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+
+  .snowfall span {
+    animation-name: snowfall, drift;
+    animation-timing-function: linear, ease-in-out;
+    animation-direction: normal, alternate;
+    animation-iteration-count: infinite;
+  }
+  /* Let two shallow drifts fill in at different rates, then hold their height. */
+  .snowfall:not(:empty)::before, .snowfall:not(:empty)::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: clamp(16px, min(4vh, 5.5vw), 30px);
+    background: url("assets/snowbank.svg") repeat-x center bottom / auto 100%;
+    transform-origin: bottom;
+    animation: accumulate 48s cubic-bezier(.18, .5, .4, 1) both;
+  }
+  .snowfall:not(:empty)::before {
+    opacity: .55;
+    scale: -1 1;
+  }
+  .snowfall:not(:empty)::after {
+    height: clamp(11px, min(2.8vh, 3.8vw), 21px);
+    background-position-x: 20%;
+    animation-duration: 65s;
+  }
+  .christmas::after { animation: twinkle 2.8s ease-in-out infinite; }
+  .christmas.paused::after,
+  .paused .snowfall::before, .paused .snowfall::after,
+  .paused .snowfall span { animation-play-state: paused; }
+  .snow-control {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: 50%;
+    padding: 0;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .snow-control::before, .snow-control::after {
+    content: "";
+    grid-area: 1 / 1;
+  }
+  .snow-control::before {
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    border-radius: 50%;
+  }
+  .snow-control:hover::before { border-color: currentColor; }
+  .snow-control::after {
+    width: .25rem;
+    height: .625rem;
+    border-inline: .15rem solid;
+  }
+  .paused .snow-control::after {
+    width: 0;
+    height: 0;
+    margin-left: .125rem;
+    border: .375rem solid transparent;
+    border-right: 0;
+    border-left: .56rem solid currentColor;
+  }
+
+  /* Fade from the switch across the page, keeping most text at full contrast. */
+  .theme-toggle { -webkit-tap-highlight-color: transparent; }
+  /* Let the page fade reach the switch before the circle moves. */
+  .theme-track::after { transition: transform .35s cubic-bezier(.4, 0, .2, 1) 65ms; }
+  .theme-toggle.turn-icons svg { animation: turn-to-sun .35s ease-in-out 65ms; }
+  .theme-toggle.turn-icons[aria-checked="true"] svg { animation-name: turn-to-moon; }
+  ::view-transition { pointer-events: none; }
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(root) {
+    mask-image: linear-gradient(to bottom left, #000 46%, transparent 54%);
+    mask-size: 220% 220%;
+    animation: reveal-theme .45s cubic-bezier(.35, 0, .25, 1) both;
+  }
+  @supports not selector(::view-transition-new(root)) {
+    body, .mark, .theme-track, .theme-track svg, .button, .eyebrow::before {
+      transition: color .25s ease, background-color .25s ease;
+    }
+    .workstation { transition: filter .25s ease; }
+  }
 
   .eyebrow::before {
     transform-origin: left;
@@ -205,8 +420,8 @@ h2 { font-size: clamp(2.5rem, 4.2vw, 4rem); line-height: 1.05; letter-spacing: -
     clip-path: polygon(38% 28%, 40% 26.6%, 48% 24.2%, 56% 23.5%, 58.5% 24%, 59.3% 25.8%,
                        58.8% 44%, 58.2% 49.2%, 57.4% 50.6%, 55.6% 51.1%, 37.1% 51.2%,
                        36% 50.4%, 35.7% 48.7%, 36% 39%, 36.8% 32%);
-    background: linear-gradient(175deg, transparent 22%, rgb(255 224 152 / 16%) 55%,
-                                rgb(255 235 180 / 52%) 73%, transparent 79%) no-repeat;
+    background: linear-gradient(175deg, transparent 22%, rgb(255 255 255 / 16%) 55%,
+                                rgb(255 255 255 / 52%) 73%, transparent 79%) no-repeat;
     background-size: 100% 10%;
     opacity: 0;
     animation: screen-sweep 1.3s ease-in-out .15s;
@@ -227,6 +442,31 @@ h2 { font-size: clamp(2.5rem, 4.2vw, 4rem); line-height: 1.05; letter-spacing: -
   }
 }
 
+@keyframes snowfall {
+  from { translate: 0 0; }
+  to { translate: 0 calc(100vh + 64px); }
+}
+@keyframes drift {
+  from { transform: translateX(calc(-1 * var(--drift))) rotate(-15deg); }
+  to { transform: translateX(var(--drift)) rotate(15deg); }
+}
+@keyframes accumulate {
+  from { transform: translateY(45%) scaleY(.45); }
+  to { transform: translateY(0) scaleY(1); }
+}
+@keyframes twinkle {
+  50% { transform: scale(.8); opacity: .65; }
+}
+@keyframes turn-to-sun {
+  45% { transform: rotate(-16deg); }
+}
+@keyframes turn-to-moon {
+  45% { transform: rotate(16deg); }
+}
+@keyframes reveal-theme {
+  from { mask-position: left bottom; }
+  to { mask-position: right top; }
+}
 @keyframes draw-rule {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }

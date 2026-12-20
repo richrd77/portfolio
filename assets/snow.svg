@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <!-- Individual shapes for animated snow. The full tile is used for reduced motion. -->
+  <view id="crystal" viewBox="521 183 24 24"/>
+  <view id="sparkle" viewBox="18 235 18 18"/>
+  <defs>
+    <path id="branch" d="M0-11V11M-3-8L0-5 3-8M-3 8L0 5 3 8"/>
+    <g id="flake" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+      <use href="#branch"/>
+      <use href="#branch" transform="rotate(60)"/>
+      <use href="#branch" transform="rotate(120)"/>
+    </g>
+    <path id="glint" d="M0-9Q1-1 7 0 1 1 0 9-1 1-7 0-1-1 0-9"/>
+  </defs>
+  <use href="#flake" transform="translate(65 70) rotate(16) scale(.85)"/>
+  <use href="#flake" transform="translate(533 195) rotate(-10)"/>
+  <use href="#flake" transform="translate(142 282) rotate(6) scale(.7)"/>
+  <use href="#flake" transform="translate(398 352) rotate(22) scale(.8)"/>
+  <use href="#glint" transform="translate(27 244)"/>
+  <use href="#glint" transform="translate(327 85) scale(.8)"/>
+  <use href="#glint" transform="translate(498 45) scale(.65)"/>
+  <use href="#glint" transform="translate(279 202)"/>
+  <use href="#glint" transform="translate(571 325)"/>
+  <g fill="#000">
+    <circle cx="24" cy="128" r="2.4"/><circle cx="134" cy="26" r="2"/>
+    <circle cx="237" cy="57" r="2.5"/><circle cx="92" cy="182" r="2"/>
+    <circle cx="561" cy="86" r="2.6"/><circle cx="452" cy="134" r="1.5"/>
+    <circle cx="173" cy="139" r="2.3"/><circle cx="351" cy="157" r="2"/>
+    <circle cx="579" cy="251" r="2.2"/><circle cx="487" cy="292" r="1.7"/>
+    <circle cx="309" cy="286" r="2.8"/><circle cx="195" cy="350" r="2.2"/>
+    <circle cx="59" cy="332" r="2.8"/><circle cx="260" cy="375" r="1.7"/>
+    <circle cx="532" cy="370" r="2.6"/><circle cx="83" cy="228" r="1.5"/>
+  </g>
+</svg>
