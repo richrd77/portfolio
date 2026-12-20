@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024">
+  <style>
+    /* The page's color scheme also reverses the brightness of the CRT glass. */
+    .cap { fill: #d70c1e; }
+    .tree { fill: #52ff80; }
+    @media (prefers-color-scheme: dark) {
+      .cap { fill: #f11824; }
+      .tree { fill: #003815; }
+    }
+  </style>
+  <defs>
+    <pattern id="wool" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)">
+      <path d="m1 2 2 3 2-3" stroke="#fff" stroke-width="1.2" opacity=".48" fill="none"/>
+    </pattern>
+    <pattern id="fur" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+      <path d="M1 0v4" stroke="#000" stroke-width="1.4"/>
+    </pattern>
+    <path id="cap" d="M308 240C311 170 365 57 464 22 524 1 576 32 625 70L707 148 468 268Q432 220 430 153 378 176 327 253Z"/>
+    <path id="trim" d="M428 239Q423 227 436 218 436 206 454 203 469 185 504 171 551 143 597 135 627 121 658 121 690 113 700 127 716 126 719 144 733 155 726 168 730 183 707 188 676 197 644 205 594 216 550 240 514 260 482 280 458 302 444 283 428 281 430 263 416 251 428 239Z"/>
+    <path id="puff" d="M300 212Q307 194 323 204 344 194 350 214 372 216 365 236 380 253 362 263 358 285 338 281 319 297 307 279 283 286 281 265 260 257 274 239 268 221 286 221 287 209 300 212Z"/>
+  </defs>
+
+  <!-- The cuff follows the sloping top corner of the monitor. -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <use href="#cap" stroke="#fff" stroke-width="11"/>
+    <use href="#cap" class="cap" stroke="#000" stroke-width="5"/>
+    <use href="#cap" fill="url(#wool)"/>
+    <path d="M330 190Q374 71 461 37M356 153Q391 89 427 72M448 134Q433 163 456 201M446 151Q450 176 468 190M487 35Q543 17 613 80M518 44Q555 49 576 65" stroke="#fff" stroke-width="3" fill="none"/>
+    <path d="M368 174Q404 136 452 127L466 109M447 133Q460 116 463 86M575 127L614 115 632 98" stroke="#fff" stroke-width="2" fill="none"/>
+    <g fill="#fff" stroke="#000" stroke-width="5">
+      <use href="#trim"/>
+      <use href="#puff"/>
+    </g>
+    <g fill="url(#fur)">
+      <path d="M429 248Q460 270 485 256 583 193 717 169L703 183Q579 216 475 283 445 297 429 248Z"/>
+      <path d="M279 238Q310 281 364 243 356 279 319 281 287 279 279 238Z"/>
+    </g>
+    <path d="M448 232l4-8 4 2 7-8M500 196l8-7 5 2 7-8M598 154l11-5 6 3 10-6M684 162l8-3 7 1M476 259l7-8 9-2M293 241l4-10 5 3 4-8M331 266l6-6 6 1 4-9" stroke="#000" stroke-width="2.5" fill="none"/>
+  </g>
+
+  <!-- Pixel branches, lights and trunk on the CRT glass. -->
+  <g class="tree" transform="translate(718 339) skewY(-5) scale(.89 .94)">
+    <path d="M-6 0H6V12H18V24H30V36H42V48H18V60H30V72H42V84H54V96H30V108H42V120H54V132H66V144H-66V132H-54V120H-42V108H-30V96H-54V84H-42V72H-30V60H-18V48H-42V36H-30V24H-18V12H-6Z
+             M-16 31h10v10h-10Z M6 58h10v10H6Z M-25 78h10v10h-10Z M13 90h10v10H13Z M-10 109H0v10h-10Z M-37 126h10v10h-10Z M18 123h10v10H18Z" fill-rule="evenodd"/>
+    <path d="M-12 144h24v17h-24Z"/>
+  </g>
+</svg>

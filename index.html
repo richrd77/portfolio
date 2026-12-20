@@ -5,19 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Richard | Senior Full-Stack .NET Developer</title>
-  <meta name="description" content="Explore Richard's technical experience building C# and Angular applications, integrating data with .NET, and deploying and monitoring services on AWS.">
-  <meta name="theme-color" content="#f9f8f5" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1c1b19" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Explore Richard’s technical experience building C# and Angular applications, integrating data with .NET, and deploying and monitoring services on AWS.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://richard-software-portfolio-rs.umberladle32.chatgpt.site/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Richard | Senior Full-Stack .NET Developer">
   <meta property="og:description" content="C# and Angular development, data integration, cloud delivery and observability.">
   <meta property="og:url" content="https://richard-software-portfolio-rs.umberladle32.chatgpt.site/">
-  <meta property="og:image" content="https://richard-software-portfolio-rs.umberladle32.chatgpt.site/assets/workstation.webp">
-  <meta property="og:image:alt" content="Ink illustration of a vintage computer with an orange screen">
+  <meta property="og:image" content="https://richard-software-portfolio-rs.umberladle32.chatgpt.site/assets/portfolio-preview.png">
+  <meta property="og:image:alt" content="Richard’s introduction beside a black-and-white illustration of a vintage computer">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
   <script src="scroll.js" defer></script>
+  <script src="christmas.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -26,6 +28,17 @@
     <nav aria-label="Main">
       <a href="#skills">Skills</a>
       <a href="#approach">Approach</a>
+      <button class="theme-toggle" type="button" role="switch" aria-label="Dark mode" aria-checked="false" hidden>
+        <span class="theme-track" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+          </svg>
+          <svg viewBox="0 0 24 24">
+            <path d="M20.8 14.2A9 9 0 0 1 9.8 3.2a9 9 0 1 0 11 11Z"/>
+          </svg>
+        </span>
+      </button>
     </nav>
   </header>
   <main id="main" tabindex="-1">
@@ -36,8 +49,12 @@
         <p class="intro-copy">I build web applications with C# and Angular. I connect services through APIs and messaging, and run them on AWS.</p>
         <a class="button" href="#skills"><span class="grid-icon" aria-hidden="true"></span>Explore my skills</a>
       </div>
-      <div class="workstation-art" aria-hidden="true">
+      <div class="workstation-art">
         <img class="workstation" src="assets/workstation.webp" alt="" width="1536" height="1024" fetchpriority="high">
+        <div class="christmas" hidden>
+          <span class="snowfall" aria-hidden="true"></span>
+          <button type="button" class="snow-control" aria-label="Pause Christmas animations" title="Pause Christmas animations"></button>
+        </div>
       </div>
     </section>
 
@@ -84,7 +101,7 @@
         </div>
         <div>
           <h3>Learning with other developers</h3>
-          <p>I've led developer groups on .NET and observability. I also prototype with GitHub Copilot and explore AI tooling with Amazon Bedrock and SageMaker.</p>
+          <p>I’ve led developer groups on .NET and observability. I also prototype with GitHub Copilot and explore AI tooling with Amazon Bedrock and SageMaker.</p>
         </div>
       </div>
     </section>
