@@ -1,11 +1,18 @@
+@font-face {
+  font-family: "Archivo";
+  src: url("assets/Archivo-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  size-adjust: 107%;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --paper: #fff;
   --ink: #000;
   --line: rgb(0 0 0 / 22%);
-  --mono: "IBM Plex Mono", Consolas, "Liberation Mono", monospace;
-  --serif: Baskervville, Georgia, "Times New Roman", serif;
-  --sans: Inter, "Segoe UI", Arial, sans-serif;
+  --font: "Archivo", "Segoe UI", Arial, sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-padding-block-start: 1rem; }
@@ -13,11 +20,18 @@ body {
   margin: 0;
   color: var(--ink);
   background: var(--paper);
-  font: 1rem/1.55 var(--sans);
+  font: 1rem/1.55 var(--font);
+  font-stretch: 86%;
   overflow-wrap: anywhere;
 }
 h1, h2, h3, p, dl, dd { margin: 0; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+h1, h2, h3 { font-weight: 400; }
+/* Archivo's width axis keeps display type narrow and smaller text more open. */
+h1 { font-stretch: 62%; }
+h2 { font-stretch: 68%; }
+h3 { font-stretch: 80%; }
+.wordmark, nav a, .button, .site-footer a { font-stretch: 96%; }
+button { font-family: inherit; }
 a { color: inherit; text-underline-offset: .23em; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 ::selection { color: var(--paper); background: var(--ink); }
@@ -58,7 +72,7 @@ a { color: inherit; text-underline-offset: .23em; }
   border-radius: .42rem;
   color: var(--paper);
   background: var(--ink);
-  font: bold italic 1.7rem/.9 var(--serif);
+  font: bold italic 1.7rem/.9 var(--font);
   letter-spacing: -.11em;
 }
 nav { flex-wrap: wrap; gap: .25rem clamp(.85rem, 3vw, 2.5rem); }
@@ -137,7 +151,8 @@ nav a:hover, .site-footer a:hover { text-decoration-color: currentColor; }
   display: flex;
   align-items: center;
   gap: .75rem;
-  font: 500 .875rem/1.55 var(--mono);
+  font: 500 .875rem/1.55 var(--font);
+  font-stretch: 84%;
   letter-spacing: .07em;
   text-transform: uppercase;
 }
@@ -148,6 +163,7 @@ nav a:hover, .site-footer a:hover { text-decoration-color: currentColor; }
   line-height: .98;
   letter-spacing: -.065em;
 }
+.hero h1 em { letter-spacing: -.035em; }
 .intro-copy { max-width: 31rem; font-size: clamp(1.1rem, 1.35vw, 1.25rem); }
 .button {
   width: fit-content;
@@ -251,7 +267,7 @@ h2 { font-size: clamp(2.5rem, 4.2vw, 4rem); line-height: 1.05; letter-spacing: -
 }
 .skill-list > div:first-child { padding-top: .25rem; }
 .skill-list > div + div { border-top: 1px solid var(--line); }
-.skill-list dt { font: 500 .95rem/1.5 var(--mono); }
+.skill-list dt { font: 500 .95rem/1.5 var(--font); font-stretch: 97%; }
 .skill-list dd, .practice-grid p { text-wrap: pretty; }
 .practice-grid {
   display: grid;
@@ -290,6 +306,8 @@ h2 { font-size: clamp(2.5rem, 4.2vw, 4rem); line-height: 1.05; letter-spacing: -
 }
 
 @media (max-width: 58rem) {
+  h1 { font-stretch: 66%; }
+  h2 { font-stretch: 75%; }
   .skills { grid-template-columns: 1fr; gap: 1.25rem; }
   .practice-grid { grid-template-columns: 1fr; }
 }
